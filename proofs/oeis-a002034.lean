@@ -12,18 +12,12 @@ open Finset
 
 private theorem shifted_geom (n : ℕ) (z : ℂ) :
     (∑ k ∈ Icc 1 n, z ^ k) = z * ∑ k ∈ range n, z ^ k := by
-  rw [mul_sum]
-  symm
-  refine sum_bij (fun k _ => k+1) (fun k hk => ?_) ?_ ?_ ?_
-  · exact mem_Icc.mpr ⟨by omega, Nat.succ_le_iff.mpr (mem_range.mp hk)⟩
-  · intro k _ l _ h
-    omega
-  · intro k hk
-    obtain ⟨h₁,h₂⟩ := mem_Icc.mp hk
-    exact ⟨k-1,mem_range.mpr (by omega),by omega⟩
-  · intro k _
-    rw [pow_succ']
-    
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_Icc_succ_top (by omega), sum_range_succ, ih]
+    ring
+
 private theorem cosine_filter (n t : ℕ) (hn : n ≠ 0) :
     (∑ k ∈ Icc 1 n, Real.cos (-2 * Real.pi * k / n * t) / n) =
       if n ∣ t then (1:ℝ) else 0 := by
