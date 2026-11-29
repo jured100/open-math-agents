@@ -41,10 +41,7 @@ private lemma recur (n : ℕ) (hn : 5 < n) :
   have h6 := closed (m + 6)
   simp only [pow_add, neg_one_sq] at h2 h4 h6
   push_cast at h0 h2 h4 h6
-  have : (4 : ℤ) * (a (m + 6) - (3 * a (m + 4) - 3 * a (m + 2) + a m)) = 0 := by
-    linear_combination h6 - 3 * h4 + 3 * h2 - h0
-  have := (mul_eq_zero.mp this).resolve_left (by norm_num)
-  linarith
+  nlinarith
 
 open PowerSeries in
 theorem OMA.solution : type_of% @OMA.S_oeis_a308217.main := by
